@@ -1,70 +1,149 @@
-# NOVA Natural AI — Universal App Launcher v3.3
+# NOVA – Voice-Driven Desktop Assistant
 
-NOVA combines natural AI conversation with scoped local desktop tasks. This is a PySide6 app for macOS (basic UI is cross-platform).
+NOVA is an AI-powered desktop personal assistant developed using Python and PySide6. It combines natural-language conversations with selected local desktop productivity commands.
 
-## Installation (Mac)
+The project integrates the OpenAI API for AI-powered interaction and provides a desktop interface for supported assistant features.
+
+## Features
+
+- **AI Conversation:** Interact with NOVA using natural-language prompts.
+- **Desktop Interface:** Graphical user interface developed with PySide6.
+- **Local Commands:** Perform supported tasks such as date/time queries and calculations.
+- **Application Launching:** Open supported installed applications on macOS.
+- **Voice Interaction:** Optional voice input and output.
+- **File Generation:** Generate code and text files in a dedicated workspace.
+- **Contextual Conversation:** Maintain recent conversation context using local memory.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| PySide6 | Desktop GUI |
+| OpenAI API | AI-powered conversations |
+| python-dotenv | Environment configuration |
+| psutil | System information and process utilities |
+| unittest | Testing |
+
+## Project Structure
+
+```text
+NOVA-AI-Personal-Assistant/
+│
+├── app/
+├── tests/
+├── ui/
+├── .env.example
+├── .gitignore
+├── main.py
+├── requirements.txt
+├── requirements-voice.txt
+├── launch_mac.command
+└── README.md
+```
+
+## Requirements
+
+- Python installed on your computer.
+- An OpenAI API key for AI-powered features.
+- Internet connection for cloud AI functionality.
+- macOS for the documented operating-system-specific application-launching features.
+
+The PySide6 interface is described as cross-platform, but the operating-system-specific features have not been verified on Windows or Linux.
+
+## Installation and Setup (macOS)
+
+**1. Clone the repository**
 
 ```bash
-cd ~/Downloads/NOVA_All_Apps_Complete
+git clone https://github.com/Mahadevaswamy-M/NOVA-AI-Personal-Assistant.git
+cd NOVA-AI-Personal-Assistant
+```
+
+**2. Create a virtual environment**
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+**3. Install dependencies**
+
+```bash
 python -m pip install -r requirements.txt
-cp .env.example .env
-nano .env
+```
+
+**4. Configure the API**
+
+Copy `.env.example` to `.env` and enter the required configuration values shown in the example file.
+
+Keep your API key private. Never upload your `.env` file to GitHub.
+
+**5. Launch NOVA**
+
+```bash
 python main.py
 ```
 
-Paste a valid API key in `.env` only; do not share or commit it. API use may incur billing charges. Restart NOVA after editing `.env`.
+## Optional Voice Setup
 
-**Voice:** `python -m pip install -r requirements-voice.txt`. On macOS, if PyAudio fails, run `brew install portaudio` then retry. Grant microphone permission in System Settings.
+Install the additional voice dependencies:
 
-## Try these
+```bash
+python -m pip install -r requirements-voice.txt
+```
 
-- `Hey NOVA` — instant local friendly greeting (works without API)
-- `Explain machine learning like a friend` — AI answer
-- `Explain that using an everyday example` — follow-up aware AI conversation
-- `Open YouTube` — desktop browser action
-- `Open Spotify`, `Open WhatsApp`, `Open Discord`, `Open Zoom` — attempt to launch any installed macOS app by name
-- `25 * 4` — safe local calculator
-- `My name is Naveen` — store profile
-- `Create a Python file called primes.py to print prime numbers and open it in Visual Studio Code` — AI authors file, desktop worker writes it
-- `Create an HTML file called portfolio.html with a modern landing page` — another file type
-- `Create a notes.txt file with a study plan for tomorrow` — text file
+Grant microphone permissions when prompted by your operating system.
 
-Files go to `~/Documents/NOVA_Generated_Code/`. **NOVA never overwrites an existing file and never executes generated programs.** Supports text/code types including `.py`, `.html`, `.css`, `.js`, `.java`, `.cpp`, `.txt`, `.md`, `.json`, `.csv`, `.sql`, `.svg` and more. It cannot directly create PDFs, Word documents, executables or binary images. One file per request. Only the explicit fixed workspace is writable by the authoring function.
+## Example Commands
 
-VS Code must be installed for opening it from NOVA (`open -a "Visual Studio Code"`).
+Try interacting with NOVA using prompts such as:
 
-## How it works
+- Hey NOVA
+- Explain machine learning in simple terms.
+- Open YouTube.
+- Calculate 25 * 4.
+- Create a Python file containing a prime-number program.
+- Create an HTML portfolio page.
 
-- Rule-based local commands take priority (date/time, arithmetic, general installed macOS app launching, browser, profile commands).
-- Explicit `create/write/make` file requests are sent to OpenAI for structured file content; result is validated and saved through `app/commands/file_authoring.py`. No model-generated shell command is run.
-- Everything else is regular conversational OpenAI chat with recent context from local JSON memory.
-- File authoring and AI chat use background Qt threads. Microphone and optional speech use the existing worker logic.
+## Testing
 
-**Limits:** The project is not an unrestricted computer-control agent. It cannot independently click through apps, execute code, control every program, or manipulate arbitrary user files. Generated code should be inspected before running. Model answers can be wrong. Active API key, internet access and API billing are required for cloud AI functions. If AI fails, greetings and other local commands still work. Avoid asking NOVA to save passwords or private secrets into chat history.
-
-## Tests
+Run the existing test suite:
 
 ```bash
 python -m unittest discover -s tests -v
+```
+
+Check Python files for compilation errors:
+
+```bash
 python -m compileall -q .
 ```
 
-## Troubleshooting empty AI response
+## Security and Limitations
 
-Earlier configuration used `gpt-5-mini` with a relatively small output token budget, which can exhaust its budget before visible text is generated. The updated default is `gpt-4.1-mini`; check model access and billing for your key. An empty response now raises a descriptive error; do not interpret it as a completed desktop action.
+- API keys should remain in local environment configuration.
+- API usage may incur charges.
+- Generated files are saved in a dedicated workspace.
+- NOVA does not overwrite existing generated files or execute generated programs.
+- Generated code should be reviewed before execution.
+- NOVA is not an unrestricted computer-control system.
+- Some desktop actions are specific to macOS.
 
+## Future Improvements
 
-## Natural conversation and voice
-NOVA has a natural, friendly conversation style with no romantic greetings or pet names.
-The selected macOS voice (including feminine voices such as Samantha if installed) still works.
-Previous romantic settings are ignored automatically, even if an older user profile exists.
-Try "Hey NOVA", "How was your day?", or any regular question.
+- Improve cross-platform compatibility.
+- Add more desktop productivity features.
+- Improve voice interaction.
+- Expand automated testing.
+- Enhance the desktop user interface.
 
-## General Mac app opening (no PIN or speaker recognition)
-NOVA can launch installed macOS apps by name using the system `open -a` service. Examples: `Open WhatsApp`, `Hey NOVA, open Spotify`, `Can you please open Discord?`, `Open Zoom`, `Open Visual Studio Code`. Ask `Show installed apps` to list apps found in standard app folders. Uninstalled apps return a clear error. This action opens an app but does not click its controls or send messages. It is macOS-specific and does not promise every differently named or hidden app will resolve.
+## About the Developer
 
-The PIN, voice biometrics, voice enrollment, WhatsApp sending, and alarms are **not** included. Optional voice input/output and feminine voice preferences remain available.
+**Mahadevaswamy M**
 
-For a fresh install, create `.venv` first with `python3 -m venv .venv`, then activate it; the ZIP intentionally contains no virtual environment.
+MCA Student | Aspiring Software Developer
+
+GitHub: https://github.com/Mahadevaswamy-M
+
+Developed as a personal academic software project.
